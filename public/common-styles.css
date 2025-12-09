@@ -1,0 +1,374 @@
+/* Professional College Website Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, #003366, #004080);
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: white;
+  background: none;
+  -webkit-text-fill-color: white;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+header p {
+  font-size: 0.9rem;
+  color: #ffd700;
+  animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation */
+nav {
+  background: #004080;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: slideDown 0.6s ease-out 0.3s both;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+nav a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: #ffd700;
+  transition: left 0.3s ease;
+}
+
+nav a:hover::before,
+nav a.active::before {
+  left: 0;
+}
+
+nav a:hover,
+nav a.active {
+  background: #0059b3;
+  transform: translateY(-2px);
+}
+
+/* Main Container */
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  min-height: 500px;
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+  border-radius: 8px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Headings */
+h1 {
+  color: #003366;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #ffd700;
+  font-weight: 600;
+  text-align: left;
+  background: none;
+  -webkit-text-fill-color: #003366;
+}
+
+h2 {
+  color: #004080;
+  font-size: 1.6rem;
+  margin: 25px 0 15px 0;
+  font-weight: 600;
+  border-left: 4px solid #ffd700;
+  padding-left: 15px;
+}
+
+h3 {
+  color: #0059b3;
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* Paragraphs */
+p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+/* Lists */
+ul {
+  margin: 15px 0;
+  padding-left: 25px;
+}
+
+ul li {
+  margin-bottom: 10px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* Buttons */
+button, .btn {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #003366;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255,215,0,0.4);
+}
+
+/* Form Elements */
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  margin-top: 5px;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #004080;
+  box-shadow: 0 0 10px rgba(0, 64, 128, 0.2);
+  transform: translateY(-2px);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Sections */
+section {
+  margin-bottom: 30px;
+  padding: 25px;
+  background: #f9f9f9;
+  border-left: 4px solid #ffd700;
+  border-radius: 8px;
+  animation: fadeInUp 0.6s ease-out both;
+  transition: all 0.3s ease;
+}
+
+section:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Cards */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-top: 3px solid #004080;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.6s ease-out both;
+  animation-delay: calc(var(--card-index, 0) * 0.1s);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  border-top-color: #ffd700;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.4s ease;
+  animation: fadeIn 0.8s ease-out;
+}
+
+img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, #003366, #004080);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  animation: fadeIn 1s ease-out;
+}
+
+footer p {
+  color: white;
+  margin: 5px 0;
+  text-align: center;
+  animation: fadeIn 1.2s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  main {
+    margin: 20px;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  
+  nav {
+    text-align: center;
+  }
+  
+  nav a {
+    display: block;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    border-left: 3px solid transparent;
+  }
+  
+  nav a:hover,
+  nav a.active {
+    border-left-color: #ffd700;
+    border-bottom-color: transparent;
+  }
+  
+  main {
+    margin: 15px;
+    padding: 20px;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  h2 {
+    font-size: 1.4rem;
+  }
+  
+  .card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.3rem;
+  }
+  
+  header p {
+    font-size: 0.8rem;
+  }
+  
+  main {
+    margin: 10px;
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 1.2rem;
+  }
+  
+  button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
